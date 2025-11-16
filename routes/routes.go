@@ -176,7 +176,7 @@ func handleRandomBytes(ex *ex.Exchange) response.Response {
 		return response.BadRequest("Invalid size: %s", sizeField)
 	}
 
-	if n > 90 {
+	if n > 90 && ex.Request.Host == "httpbun.org" {
 		return response.BadRequest("Size can't be greater than 90")
 	}
 
